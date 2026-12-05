@@ -1,5 +1,5 @@
 // 개발 서버를 띄우고 설치된 Chrome으로 스톱별 × 화면 크기별 스크린샷을 qa/screenshots에 저장
-// 사용법: npm run capture [-- --stop 03] [-- --size 1440]
+// 사용법: npm run capture [-- --stop stop03] [-- --size 1440] [-- --time night] [-- --q low]
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -21,6 +21,10 @@ const arg = (flag) => {
 };
 const stopFilter = arg('--stop');
 const sizeFilter = arg('--size');
+const time = arg('--time');
+const quality = arg('--q') ?? 'high';
+const MAX_CALLS = 120;
+const errors = [];
 const chromePath = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 
 const server = spawn(process.execPath, [resolve(root, 'node_modules/vite/bin/vite.js'), '--port', String(PORT), '--strictPort'], {
@@ -41,18 +45,30 @@ const report = [];
 try {
   for (const size of SIZES.filter((s) => !sizeFilter || s.name === sizeFilter)) {
     const page = await browser.newPage({ viewport: { width: size.width, height: size.height } });
-    page.on('pageerror', (e) => console.error(`[page] ${e.message}`));
-    await page.goto(`http://localhost:${PORT}/?capture&q=high`);
-    await page.waitForFunction(() => window.__tour && window.__tour.frames() > 0);
+    page.on('pageerror', (e) => {
+      errors.push(e.message);
+      console.error(`[page] ${e.message}`);
+    });
+    page.on('console', (m) => {
+      if (m.type() !== 'error' && m.type() !== 'warning') return;
+      if (m.type() === 'error') errors.push(m.text());
+      console.error(`[console.${m.type()}] ${m.text().slice(0, 400)}`);
+    });
+    await page.goto(`http://localhost:${PORT}/?capture&q=${quality}${time ? `&t=${time}` : ''}${process.env.CAPTURE_QUERY ?? ''}`);
+    await page.waitForFunction(() => window.__tour && window.__tour.frames() > 0, null, { timeout: 120000 });
+    await page.evaluate(() => document.fonts.ready);
     const shots = await page.evaluate(() => window.__tour.shots());
-    for (const [name, p] of shots.filter(([n]) => !stopFilter || n.startsWith(`stop${stopFilter}`))) {
+    for (const [name, p] of shots.filter(([n]) => !stopFilter || n.startsWith(stopFilter))) {
+      const f0 = await page.evaluate(() => window.__tour.frames());
       await page.evaluate((v) => window.__tour.setProgress(v), p);
-      await page.waitForTimeout(400);
-      const file = resolve(outDir, `${name}-${size.name}.png`);
+      await page.waitForFunction((f) => window.__tour.frames() > f, f0, { timeout: 60000 });
+      await page.waitForTimeout(500);
+      const file = resolve(outDir, `${name}-${size.name}${time ? `-${time}` : ''}.png`);
       await page.screenshot({ path: file });
       const calls = await page.evaluate(() => window.__tour.calls());
-      report.push({ name, size: size.name, p, calls });
+      report.push({ name, size: size.name, p, calls, time: time ?? 'default' });
       console.log(`${name}-${size.name}.png  p=${p.toFixed(3)}  calls=${calls}`);
+      if (calls > MAX_CALLS) errors.push(`${name}-${size.name}: ${calls} draw calls > ${MAX_CALLS}`);
     }
     await page.close();
   }
@@ -60,4 +76,8 @@ try {
 } finally {
   await browser.close();
   server.kill();
+}
+if (errors.length) {
+  console.error(`capture: ${errors.length} error(s)`);
+  process.exit(1);
 }

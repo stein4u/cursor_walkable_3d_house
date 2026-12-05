@@ -1,0 +1,37 @@
+// cursor_myhome asset_catalog.json의 마감재 이름표·타일 크기와 가구 종류 한글 이름(이미지 경로는 쓰지 않음)
+export const catalogMaterials: Record<string, { label: string; tile: number }> = {
+  floor_oak_herringbone: { label: '내추럴 오크 헤링본 마루', tile: 1.2 },
+  floor_walnut_plank: { label: '월넛 원목 마루', tile: 1.2 },
+  floor_porcelain_600: { label: '600 포세린 타일', tile: 1.2 },
+  wall_linen_warm: { label: '웜화이트 리넨 실크벽지', tile: 0.8 },
+  wall_silk_beige: { label: '베이지 실크벽지', tile: 0.8 },
+  wall_limewash_gray: { label: '라이트그레이 라임워시 도장', tile: 1.2 },
+};
+
+export const furnitureLabels: Record<string, string> = {
+  kitchen_counter: '일자형 주방 조리대',
+  island_bar: '아일랜드 바',
+  dining_table: '4인 식탁',
+  dining_chair: '식탁 의자',
+  bar_stool: '바 스툴',
+  fridge: '양문형 냉장고',
+  kimchi_fridge: '김치냉장고',
+  shoe_cabinet: '신발장',
+  shower_booth: '샤워 부스',
+  vanity: '세면대',
+  toilet: '양변기',
+  bathtub: '욕조',
+  builtin_closet: '붙박이장',
+  sofa: '3인 소파',
+  coffee_table: '커피 테이블',
+  tv_console: 'TV 콘솔',
+  tv: '벽걸이 TV',
+  plant: '대형 화분',
+  bed: '침대',
+  nightstand: '협탁',
+  desk: '책상',
+  desk_chair: '책상 의자',
+  wardrobe: '옷장',
+  washer: '세탁기',
+  dryer: '건조기',
+};

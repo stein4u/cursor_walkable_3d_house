@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/check-bundle.mjs",
     "preview": "vite preview",
     "sync": "node scripts/sync-spec.mjs",
-    "check": "tsc --noEmit && tsx scripts/check-floorplan.ts",
+    "font": "node scripts/subset-font.mjs",
+    "check": "tsc --noEmit && tsx scripts/check-floorplan.ts && node scripts/subset-font.mjs --check",
     "capture": "node scripts/capture.mjs"
   },
   "dependencies": {

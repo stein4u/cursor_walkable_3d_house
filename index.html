@@ -4,12 +4,56 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#17181a" />
     <title>MY HOME · 3D Scroll Tour</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="/fonts/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body class="bg-desk text-paper">
-    <canvas id="scene" class="fixed inset-0 block h-svh w-full"></canvas>
+    <canvas id="scene" class="fixed inset-0 block h-svh w-full" aria-label="701호 3D 투어 화면"></canvas>
+
+    <header id="topnav" class="ui-fade fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-2 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6">
+      <a id="brand" href="#" class="rounded-full bg-desk/80 px-3 py-2 text-sm font-extrabold tracking-[0.18em] backdrop-blur">MY HOME</a>
+      <nav id="stop-pills" class="hidden items-center gap-1 rounded-full bg-desk/80 p-1 backdrop-blur md:flex" aria-label="투어 정차 지점"></nav>
+      <label class="md:hidden">
+        <span class="sr-only">정차 지점 이동</span>
+        <select id="stop-select" class="rounded-full border border-paper/20 bg-desk/85 px-3 py-2 text-sm backdrop-blur"></select>
+      </label>
+      <button id="plan-btn" type="button" class="rounded-full border border-paper/25 bg-desk/80 px-3 py-2 text-sm backdrop-blur transition hover:border-scan hover:text-scan">
+        평면도 보기 ↗
+      </button>
+    </header>
+
+    <main>
+      <section id="hero" class="pointer-events-none fixed inset-x-0 bottom-28 z-10 px-4 sm:bottom-24 sm:px-10">
+        <div class="max-w-xl border-l-4 border-scan bg-paper/95 px-5 py-4 text-ink shadow-2xl sm:px-7 sm:py-6">
+          <p id="hero-kicker" class="font-mono text-[11px] tracking-widest text-scan"></p>
+          <h1 id="hero-title" class="mt-2 text-[clamp(1.6rem,5vw,3.25rem)] font-extrabold leading-[1.15] tracking-tight break-keep"></h1>
+          <p class="mt-3 font-mono text-[11px] tracking-widest text-ink/60">SCROLL ↓ · ← → 키로 이동</p>
+        </div>
+      </section>
+
+      <aside id="info-card" class="ui-fade fixed z-20 hidden" aria-live="polite"></aside>
+
+      <div id="progress-ruler" class="ui-fade pointer-events-none fixed right-3 top-1/2 z-20 hidden h-[46svh] w-6 -translate-y-1/2 lg:block" aria-hidden="true">
+        <div class="absolute inset-y-0 right-2 w-px bg-paper/30"></div>
+        <div id="ruler-ticks"></div>
+        <div id="ruler-head" class="absolute right-0.5 h-0.5 w-4 bg-scan"></div>
+      </div>
+    </main>
+
+    <footer id="dock" class="ui-fade fixed inset-x-0 bottom-0 z-30 flex flex-col items-center gap-2 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div class="flex w-full max-w-2xl items-center gap-1 rounded-full bg-desk/85 p-1 text-sm backdrop-blur">
+        <button id="prev-btn" type="button" class="rounded-full px-3 py-2 font-mono text-xs tracking-widest hover:bg-paper/10">PREV</button>
+        <p id="stop-label" class="min-w-0 flex-1 truncate text-center font-mono text-xs tracking-widest"></p>
+        <button id="hide-btn" type="button" class="hidden rounded-full px-3 py-2 font-mono text-xs tracking-widest hover:bg-paper/10 sm:block">HIDE CARD</button>
+        <button id="next-btn" type="button" class="rounded-full bg-scan px-4 py-2 font-mono text-xs font-bold tracking-widest text-ink hover:brightness-110">NEXT</button>
+      </div>
+      <div id="time-switch" role="radiogroup" aria-label="시간대" class="flex gap-1 rounded-full bg-desk/85 p-1 text-xs backdrop-blur"></div>
+    </footer>
+
     <div id="scroll-space" aria-hidden="true"></div>
-    <div id="debug" class="pointer-events-none fixed left-3 top-3 hidden font-mono text-xs"></div>
+    <div id="debug" class="fixed left-3 top-16 z-40 hidden font-mono text-xs"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

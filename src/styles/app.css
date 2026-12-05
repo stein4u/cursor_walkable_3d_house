@@ -1,18 +1,28 @@
 /* Tailwind 진입점과 투어 전역 디자인 토큰 */
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Pretendard";
+  src: url("/fonts/pretendard-subset.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 @theme {
   --color-desk: #17181a;
   --color-paper: #eee9df;
   --color-scan: #e85d2a;
   --color-ink: #1d1d1f;
-  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-sans: "Pretendard", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", monospace;
 }
 
 html,
 body {
   margin: 0;
   overscroll-behavior: none;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
 #scroll-space {
@@ -25,4 +35,61 @@ body {
   padding: 0.4rem 0.6rem;
   border-radius: 4px;
   white-space: pre;
+}
+
+.ui-fade {
+  transition: opacity 0.35s ease;
+}
+
+.stop-pill[aria-current="true"] {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.time-btn[aria-checked="true"] {
+  background: var(--color-scan);
+  color: var(--color-ink);
+}
+
+/* 정보 카드: 데스크톱은 오른쪽 카드, 모바일은 하단 시트 */
+#info-card {
+  right: 1.5rem;
+  top: 5rem;
+  width: min(22rem, calc(100vw - 3rem));
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+#info-card[data-state="off"] {
+  opacity: 0;
+  transform: translateY(0.75rem);
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  #info-card {
+    right: 5.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  #info-card {
+    left: 0.75rem;
+    right: 0.75rem;
+    top: auto;
+    bottom: calc(6.5rem + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: 38svh;
+    overflow-y: auto;
+  }
+}
+
+.card-light {
+  background: color-mix(in srgb, var(--color-paper) 96%, transparent);
+  color: var(--color-ink);
+}
+
+.card-dark {
+  background: color-mix(in srgb, var(--color-desk) 92%, transparent);
+  color: var(--color-paper);
+  border: 1px solid color-mix(in srgb, var(--color-paper) 15%, transparent);
 }

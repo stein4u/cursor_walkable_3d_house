@@ -416,3 +416,17 @@ export interface RoomModule {
 | 마지막 스톱 | 안방 + 드레스룸 미리보기(스톱 6개) |
 | 한글 폰트 | Pretendard 부분집합(150KB 이하) |
 | 브랜드명·히어로 문구·호수 | **미정** — 사용자가 직접 정하기로 함(현재 `MY HOME`, `모든 집은 한 장의 평면도에서 시작된다.`, `701`은 자리표시) |
+
+---
+
+## 8. 구현 현황(Phase 0~6 완료)
+
+계획과 달라진 점만 적는다.
+
+- **방 모듈 대신 데이터 + 빌더**: `scene/rooms/*.ts` 6개 모듈을 만들지 않았다. 스톱별 연출 소품은 `overrides.ts`의 `decor`(위치·크기·종류)와 `roomLights`, 모양은 `src/furniture/builders.ts`의 종류별 빌더가 맡는다. 소품도 충돌 검사(`extraObstacles`)에 들어가므로 좌표가 한 곳에만 있다. 방 하나를 다듬을 때는 그 방의 `decor`·`roomLights` 항목과 해당 빌더만 고친다.
+- **폴더**: 가구 빌더는 `src/furniture/`, `FloorReflector`·`WindowBackdrop`은 `src/scene/`에 있다. 스톱 카드 문구는 `src/config/cards.ts`(수치는 스펙에서 계산).
+- **아웃트로**: `sections.outro [0.94, 1]` 안에서 집 전체 리빌(rest 구역, 0.89~0.94) → 다시 평면도로 접힘(`unbuild` 0.955~0.975) → 종이 말림(`roll` 0.975~1) → 히어로 문구 재등장.
+- **벽 마감**: 벽은 재질 하나(`wall_linen_warm`)로 합쳤다. 안방·침실의 실크벽지, 욕실의 라임워시는 카드 표기만 스펙을 따른다.
+- **고정폭 글꼴**: JetBrains Mono 파일이 없어 시스템 고정폭 글꼴(`ui-monospace`, Consolas)을 쓴다.
+- **창밖 풍경**: 캔버스 마스크 대신 셰이더 안의 해시로 건물·창 불빛·나무 띠를 그린다.
+- **검증 수치(최종)**: `npm run check` 통과(카메라 최소 여유 0.28m), dist 766KB(gzip 265KB), 폰트 부분집합 87KB, 그리기 호출 최대 104회(1440·768·390 모두 120 이하).

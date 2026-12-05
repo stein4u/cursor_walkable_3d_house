@@ -8,13 +8,15 @@ import {
   allFurnitureBoxes,
   allWallPieces,
   doorLeaf,
+  doorLeafBox,
+  leafDoorIds,
   planDistanceToBox,
   spec,
   wallById,
   wallFrame,
   type PlanBox,
 } from '../src/config/floorplan';
-import { keepouts } from '../src/config/overrides';
+import { extraObstacles, keepouts } from '../src/config/overrides';
 
 const CAMERA_RADIUS = 0.25;
 const errors: string[] = [];
@@ -61,22 +63,9 @@ if (!(near(sunS.x, 0) && near(sunS.z, 1))) errors.push('frame: sun azimuth 180°
 // 3. 카메라 경로 — 천장 아래에서 벽·가구·현관문과 반지름 0.25m 안으로 들어가면 실패
 const pos = new THREE.Vector3();
 const look = new THREE.Vector3();
-const leaf = doorLeaf('O06');
-const doorBoxAt = (p: number): PlanBox => {
-  const a = leaf.closedAngle + leaf.openSign * leaf.openRad * frontDoorAt(p);
-  const w = leaf.opening.width;
-  return {
-    id: 'O06:leaf',
-    kind: 'furniture',
-    cx: leaf.hinge[0] + (Math.cos(a) * w) / 2,
-    cy: leaf.hinge[1] + (Math.sin(a) * w) / 2,
-    length: w,
-    depth: leaf.thickness,
-    angle: a,
-    z0: 0,
-    z1: leaf.opening.height,
-  };
-};
+const frontLeaf = doorLeaf('O06');
+const staticLeaves: PlanBox[] = leafDoorIds.filter((id) => id !== 'O06').map((id) => doorLeafBox(doorLeaf(id), 1));
+const obstacles: PlanBox[] = [...allWallPieces, ...allFurnitureBoxes, ...extraObstacles(), ...staticLeaves];
 
 const STEP = 0.001;
 const hits = new Map<string, { p: number; d: number }>();
@@ -86,7 +75,7 @@ for (let i = 0; i <= 1 / STEP; i++) {
   evaluateCamera(p, pos, look);
   const c = worldToPlan(pos);
   if (c.h >= CEILING) continue;
-  for (const box of [...allWallPieces, ...allFurnitureBoxes, doorBoxAt(p)]) {
+  for (const box of [...obstacles, doorLeafBox(frontLeaf, frontDoorAt(p))]) {
     if (c.h < box.z0 - CAMERA_RADIUS || c.h > box.z1 + CAMERA_RADIUS) continue;
     const d = planDistanceToBox(c.x, c.y, box);
     if (d < minClear.d) minClear = { d, id: box.id, p };

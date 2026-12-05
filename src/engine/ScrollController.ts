@@ -7,6 +7,7 @@ export class ScrollController {
   target = 0;
   current = 0;
   private snapTimer = 0;
+  private quietUntil = 0;
 
   constructor(private readonly stops: number[]) {
     window.addEventListener('scroll', this.onScroll, { passive: true });
@@ -27,9 +28,10 @@ export class ScrollController {
     window.scrollTo({ top: p * this.maxScroll(), behavior: 'smooth' });
   }
 
-  /** 보간 없이 즉시 p로 이동(시작 위치·캡처용) */
+  /** 보간 없이 즉시 p로 이동(시작 위치·캡처용). 이때 생기는 스크롤로는 스냅하지 않는다. */
   jump(p: number): void {
     this.target = this.current = p;
+    this.quietUntil = performance.now() + 600;
     window.scrollTo({ top: p * this.maxScroll(), behavior: 'instant' });
   }
 
@@ -58,6 +60,7 @@ export class ScrollController {
   };
 
   private snap = (): void => {
+    if (performance.now() < this.quietUntil) return;
     let best = this.stops[0];
     for (const s of this.stops) if (Math.abs(s - this.target) < Math.abs(best - this.target)) best = s;
     const d = Math.abs(best - this.target);

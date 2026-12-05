@@ -218,3 +218,44 @@ export function doorLeaf(openingId: string): DoorLeaf {
   const openSign = Math.cos(ccw) * side[0] + Math.sin(ccw) * side[1] > 0 ? 1 : -1;
   return { opening, hinge, closedAngle, openSign, openRad: (swing.openDeg * Math.PI) / 180, thickness: 0.05 };
 }
+
+/** 문짝 회전 각도(도면 반시계 라디안). t = 0 닫힘, 1 = openDeg. */
+export function doorAngle(leaf: DoorLeaf, t: number): number {
+  return leaf.closedAngle + leaf.openSign * leaf.openRad * t;
+}
+
+/** 열림 정도 t에서 문짝이 차지하는 상자(충돌 검사용) */
+export function doorLeafBox(leaf: DoorLeaf, t: number): PlanBox {
+  const a = doorAngle(leaf, t);
+  const w = leaf.opening.width;
+  return {
+    id: `${leaf.opening.id}:leaf`,
+    kind: 'furniture',
+    cx: leaf.hinge[0] + (Math.cos(a) * w) / 2,
+    cy: leaf.hinge[1] + (Math.sin(a) * w) / 2,
+    length: w,
+    depth: leaf.thickness,
+    angle: a,
+    z0: 0,
+    z1: leaf.opening.height,
+  };
+}
+
+/** 문짝이 있는 문 id 목록(현관문 포함) */
+export const leafDoorIds: string[] = spec.openings
+  .filter((o) => o.type === 'door' && o.subtype !== 'opening_no_leaf' && doorSwing[o.id])
+  .map((o) => o.id);
+
+/** 도면 점이 어느 공간 안에 있는지(복도는 'corridor') */
+export function roomAt(x: number, y: number): string | undefined {
+  if (x >= corridor.x1 && x <= corridor.x2 && y >= corridor.y1 && y <= corridor.y2) return 'corridor';
+  return spec.rooms.find((r) => roomRects(r).some(([x1, y1, x2, y2]) => x >= x1 && x <= x2 && y >= y1 && y <= y2))?.id;
+}
+
+/** 창 개구부의 실내 쪽 법선(도면). 양쪽 모두 실내면 왼쪽. */
+export function openingInsideNormal(o: SpecOpening): Plan2 {
+  const { center, wall } = openingSpan(o);
+  const n = leftNormal(wallFrame(wall).dir);
+  const probe = (s: number) => roomAt(center[0] + n[0] * 0.3 * s, center[1] + n[1] * 0.3 * s);
+  return probe(1) ? n : probe(-1) ? [-n[0], -n[1]] : n;
+}
