@@ -1,0 +1,15 @@
+<!-- MY HOME 3D 스크롤 투어의 진입 HTML 문서 -->
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>MY HOME · 3D Scroll Tour</title>
+  </head>
+  <body class="bg-desk text-paper">
+    <canvas id="scene" class="fixed inset-0 block h-svh w-full"></canvas>
+    <div id="scroll-space" aria-hidden="true"></div>
+    <div id="debug" class="pointer-events-none fixed left-3 top-3 hidden font-mono text-xs"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,1927 @@
+{
+ "meta": {
+  "source_image": "input/평면도.jpeg",
+  "units": "m",
+  "axes": "Z-up right-handed; X = 도면 오른쪽, Y = 도면 위쪽",
+  "origin": "좌측 하단 외벽 바깥 모서리(외벽 바운딩 박스 최소점). 바닥 윗면 Z = 0.0",
+  "scale": {
+   "method": "치수선 눈금 실측",
+   "x_px_per_m": 53.029,
+   "y_px_per_m": 52.054,
+   "x_reference": "상단 치수 2150+2500+2790+6780+2780 = 17,000mm",
+   "y_reference": "우측 치수 1300+3390+2320+4390+1500 = 12,900mm"
+  },
+  "ceiling_height": 2.3,
+  "wall_thickness": {
+   "exterior": 0.2,
+   "interior": 0.12
+  },
+  "wall_coordinates": "start/end = 벽 중심선",
+  "room_bounds": "벽 안쪽 마감면 기준 [x1, y1, x2, y2]",
+  "rot_z": "도(°), 0 = 정면이 -Y, 반시계 +",
+  "building_extent": [
+   0.0,
+   0.0,
+   17.08,
+   13.04
+  ],
+  "skipped_gaps": [
+   "g9"
+  ],
+  "sun_azimuth": "도(°), 0 = +Y(도면 위), 90 = +X, 시계 방향"
+ },
+ "rooms": [
+  {
+   "id": "R01",
+   "name": "현관",
+   "bounds": [
+    2.03,
+    7.72,
+    3.87,
+    10.52
+   ],
+   "floor_material": "floor_porcelain_600",
+   "size": [
+    1.84,
+    2.8
+   ],
+   "area_m2": 5.15,
+   "floor_finish": "tile_entry",
+   "wall_material": "wall_linen_warm",
+   "baseboard": {
+    "enabled": true,
+    "height": 0.08,
+    "thickness": 0.012,
+    "color": "#F2F0EB"
+   }
+  },
+  {
+   "id": "R02",
+   "name": "현관창고",
+   "bounds": [
+    0.92,
+    8.65,
+    1.91,
+    10.52
+   ],
+   "floor_material": "floor_porcelain_600",
+   "size": [
+    0.99,
+    1.87
+   ],
+   "area_m2": 1.85,
+   "floor_finish": "tile_entry",
+   "wall_material": "wall_linen_warm",
+   "baseboard": {
+    "enabled": true,
+    "height": 0.08,
+    "thickness": 0.012,
+    "color": "#F2F0EB"
+   }
+  },
+  {
+   "id": "R03",
+   "name": "침실1",
+   "bounds": [
+    3.99,
+    7.72,
+    7.39,
+    12.84
+   ],
+   "floor_material": "floor_oak_herringbone",
+   "size": [
+    3.4,
+    5.12
+   ],
+   "area_m2": 17.41,
+   "floor_finish": "wood_oak",
+   "wall_material": "wall_silk_beige",
+   "baseboard": {
+    "enabled": true,
+    "height": 0.08,
+    "thickness": 0.012,
+    "color": "#F2F0EB"
+   }
+  },
+  {
+   "id": "R04",
+   "name": "침실2",
+   "bounds": [
+    7.51,
+    7.72,
+    10.66,
+    12.84
+   ],
+   "floor_material": "floor_oak_herringbone",
+   "size": [
+    3.15,
+    5.12
+   ],
+   "area_m2": 16.13,
+   "floor_finish": "wood_oak",
+   "wall_material": "wall_silk_beige",
+   "baseboard": {
+    "enabled": true,
+    "height": 0.08,
+    "thickness": 0.012,
+    "color": "#F2F0EB"
+   }
+  },
+  {
+   "id": "R05",
+   "name": "침실3",
+   "bounds": [
+    10.78,
+    7.72,
+    14.18,
+    12.84
+   ],
+   "floor_material": "floor_oak_herringbone",
+   "size": [
+    3.4,
+    5.12
+   ],
+   "area_m2": 17.41,
+   "floor_finish": "wood_oak",
+   "wall_material": "wall_silk_beige",
+   "baseboard": {
+    "enabled": true,
+    "height": 0.08,
+    "thickness": 0.012,
+    "color": "#F2F0EB"
+   }
+  },
+  {
+   "id": "R06",
+   "name": "발코니1",
+   "bounds": [
+    14.3,
+    11.87,
+    16.88,
+    12.84
+   ],
+   "floor_material": "floor_porcelain_600",
+   "size": [
+    2.58,
+    0.97
+   ],
+   "area_m2": 2.5,
+   "floor_finish": "tile_balcony",
+   "wall_material": "wall_limewash_gray",
+   "baseboard": {
+    "enabled": false,
+    "height": 0.08,
+    "thickness": 0.012,
+    "color": "#F2F0EB"
+   }
+  },
+  {
+   "id": "R07",
+   "name": "안방욕실",
+   "bounds": [
+    14.3,
+    8.33,
+    16.88,
+    10.94
+   ],
+   "floor_material": "floor_porcelain_600",
+   "size": [
+    2.58,
+    2.61
+   ],
+   "area_m2": 6.73,
+   "floor_finish": "tile_bath",
+   "wall_material": "wall_limewash_gray",
+   "baseboard": {
+    "enabled": false,
+    "height": 0.08,
+    "thickness": 0.012,
+    "color": "#F2F0EB"
+   }
+  },
+  {
+   "id": "R08",
+   "name": "드레스룸",
+   "bounds": [
+    14.3,
+    6.01,
+    16.88,
+    8.21
+   ],
+   "floor_material": "floor_oak_herringbone",
+   "size": [
+    2.58,
+    2.2
+   ],
+   "extra_bounds": [
+    [
+     13.73,
+     6.01,
+     14.18,
+     7.6
+    ]
+   ],
+   "area_m2": 6.39,
+   "floor_finish": "wood_oak",
+   "wall_material": "wall_silk_beige",
+   "baseboard": {
+    "enabled": true,
+    "height": 0.08,
+    "thickness": 0.012,
+    "color": "#F2F0EB"
+   }
+  },
+  {
+   "id": "R09",
+   "name": "안방",
+   "bounds": [
+    12.24,
+    1.52,
+    16.88,
+    5.89
+   ],
+   "floor_material": "floor_oak_herringbone",
+   "size": [
+    4.64,
+    4.37
+   ],
+   "area_m2": 20.28,
+   "floor_finish": "wood_oak",
+   "wall_material": "wall_silk_beige",
+   "baseboard": {
+    "enabled": true,
+    "height": 0.08,
+    "thickness": 0.012,
+    "color": "#F2F0EB"
+   }
+  },
+  {
+   "id": "R10",
+   "name": "발코니2",
+   "bounds": [
+    12.24,
+    0.2,
+    15.6,
+    1.4
+   ],
+   "floor_material": "floor_porcelain_600",
+   "size": [
+    3.36,
+    1.2
+   ],
+   "area_m2": 4.03,
+   "floor_finish": "tile_balcony",
+   "wall_material": "wall_limewash_gray",
+   "baseboard": {
+    "enabled": false,
+    "height": 0.08,
+    "thickness": 0.012,
+    "color": "#F2F0EB"
+   }
+  },
+  {
+   "id": "R11",
+   "name": "실외기실",
+   "bounds": [
+    15.72,
+    0.2,
+    16.88,
+    1.4
+   ],
+   "floor_material": "floor_porcelain_600",
+   "size": [
+    1.16,
+    1.2
+   ],
+   "area_m2": 1.39,
+   "floor_finish": "tile_balcony",
+   "wall_material": "wall_limewash_gray",
+   "baseboard": {
+    "enabled": false,
+    "height": 0.08,
+    "thickness": 0.012,
+    "color": "#F2F0EB"
+   }
+  },
+  {
+   "id": "R12",
+   "name": "거실",
+   "bounds": [
+    6.67,
+    0.2,
+    12.12,
+    7.6
+   ],
+   "floor_material": "floor_oak_herringbone",
+   "size": [
+    5.45,
+    7.4
+   ],
+   "extra_bounds": [
+    [
+     12.24,
+     6.01,
+     13.61,
+     7.6
+    ]
+   ],
+   "area_m2": 42.51,
+   "floor_finish": "wood_oak",
+   "wall_material": "wall_linen_warm",
+   "baseboard": {
+    "enabled": true,
+    "height": 0.08,
+    "thickness": 0.012,
+    "color": "#F2F0EB"
+   }
+  },
+  {
+   "id": "R13",
+   "name": "주방/식당",
+   "bounds": [
+    2.03,
+    1.05,
+    6.55,
+    7.6
+   ],
+   "floor_material": "floor_porcelain_600",
+   "size": [
+    4.52,
+    6.55
+   ],
+   "area_m2": 29.61,
+   "floor_finish": "wood_oak",
+   "wall_material": "wall_linen_warm",
+   "baseboard": {
+    "enabled": true,
+    "height": 0.08,
+    "thickness": 0.012,
+    "color": "#F2F0EB"
+   }
+  },
+  {
+   "id": "R14",
+   "name": "공용욕실",
+   "bounds": [
+    0.2,
+    6.01,
+    1.91,
+    8.53
+   ],
+   "floor_material": "floor_porcelain_600",
+   "size": [
+    1.71,
+    2.52
+   ],
+   "area_m2": 4.31,
+   "floor_finish": "tile_bath",
+   "wall_material": "wall_limewash_gray",
+   "baseboard": {
+    "enabled": false,
+    "height": 0.08,
+    "thickness": 0.012,
+    "color": "#F2F0EB"
+   }
+  },
+  {
+   "id": "R15",
+   "name": "팬트리",
+   "bounds": [
+    0.2,
+    3.35,
+    1.91,
+    5.89
+   ],
+   "floor_material": "floor_porcelain_600",
+   "size": [
+    1.71,
+    2.54
+   ],
+   "area_m2": 4.34,
+   "floor_finish": "tile_utility",
+   "wall_material": "wall_limewash_gray",
+   "baseboard": {
+    "enabled": true,
+    "height": 0.08,
+    "thickness": 0.012,
+    "color": "#F2F0EB"
+   }
+  },
+  {
+   "id": "R16",
+   "name": "다용도실",
+   "bounds": [
+    0.2,
+    1.05,
+    1.91,
+    3.23
+   ],
+   "floor_material": "floor_porcelain_600",
+   "size": [
+    1.71,
+    2.18
+   ],
+   "area_m2": 3.73,
+   "floor_finish": "tile_utility",
+   "wall_material": "wall_limewash_gray",
+   "baseboard": {
+    "enabled": true,
+    "height": 0.08,
+    "thickness": 0.012,
+    "color": "#F2F0EB"
+   }
+  }
+ ],
+ "walls": [
+  {
+   "id": "W01",
+   "start": [
+    0.1,
+    0.955
+   ],
+   "end": [
+    0.1,
+    9.273
+   ],
+   "type": "exterior",
+   "thickness": 0.2
+  },
+  {
+   "id": "W02",
+   "start": [
+    0.1,
+    9.273
+   ],
+   "end": [
+    0.817,
+    9.273
+   ],
+   "type": "exterior",
+   "thickness": 0.2
+  },
+  {
+   "id": "W03",
+   "start": [
+    0.817,
+    9.273
+   ],
+   "end": [
+    0.817,
+    10.618
+   ],
+   "type": "exterior",
+   "thickness": 0.2
+  },
+  {
+   "id": "W04",
+   "start": [
+    0.817,
+    10.618
+   ],
+   "end": [
+    3.928,
+    10.618
+   ],
+   "type": "exterior",
+   "thickness": 0.2
+  },
+  {
+   "id": "W05",
+   "start": [
+    3.928,
+    10.618
+   ],
+   "end": [
+    3.928,
+    12.942
+   ],
+   "type": "exterior",
+   "thickness": 0.2
+  },
+  {
+   "id": "W06",
+   "start": [
+    3.928,
+    12.942
+   ],
+   "end": [
+    16.977,
+    12.942
+   ],
+   "type": "exterior",
+   "thickness": 0.2
+  },
+  {
+   "id": "W07",
+   "start": [
+    16.977,
+    12.942
+   ],
+   "end": [
+    16.977,
+    0.1
+   ],
+   "type": "exterior",
+   "thickness": 0.2
+  },
+  {
+   "id": "W08",
+   "start": [
+    16.977,
+    0.1
+   ],
+   "end": [
+    6.606,
+    0.1
+   ],
+   "type": "exterior",
+   "thickness": 0.2
+  },
+  {
+   "id": "W09",
+   "start": [
+    6.606,
+    0.1
+   ],
+   "end": [
+    6.606,
+    0.955
+   ],
+   "type": "exterior",
+   "thickness": 0.2
+  },
+  {
+   "id": "W10",
+   "start": [
+    6.606,
+    0.955
+   ],
+   "end": [
+    0.1,
+    0.955
+   ],
+   "type": "exterior",
+   "thickness": 0.2
+  },
+  {
+   "id": "W11",
+   "start": [
+    3.928,
+    10.618
+   ],
+   "end": [
+    3.928,
+    7.659
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W12",
+   "start": [
+    7.454,
+    12.942
+   ],
+   "end": [
+    7.454,
+    7.659
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W13",
+   "start": [
+    10.717,
+    12.942
+   ],
+   "end": [
+    10.717,
+    7.659
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W14",
+   "start": [
+    14.243,
+    12.942
+   ],
+   "end": [
+    14.243,
+    7.659
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W15",
+   "start": [
+    3.381,
+    7.659
+   ],
+   "end": [
+    14.243,
+    7.659
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W16",
+   "start": [
+    14.243,
+    11.809
+   ],
+   "end": [
+    16.977,
+    11.809
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W17",
+   "start": [
+    15.299,
+    11.809
+   ],
+   "end": [
+    15.299,
+    11.002
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W18",
+   "start": [
+    14.243,
+    11.002
+   ],
+   "end": [
+    16.977,
+    11.002
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W19",
+   "start": [
+    14.243,
+    8.274
+   ],
+   "end": [
+    16.977,
+    8.274
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W20",
+   "start": [
+    13.668,
+    7.659
+   ],
+   "end": [
+    13.668,
+    5.95
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W21",
+   "start": [
+    12.178,
+    5.95
+   ],
+   "end": [
+    16.977,
+    5.95
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W22",
+   "start": [
+    12.178,
+    5.95
+   ],
+   "end": [
+    12.178,
+    1.464
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W23",
+   "start": [
+    12.178,
+    1.464
+   ],
+   "end": [
+    16.977,
+    1.464
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W24",
+   "start": [
+    15.657,
+    1.464
+   ],
+   "end": [
+    15.657,
+    0.1
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W25",
+   "start": [
+    12.178,
+    1.464
+   ],
+   "end": [
+    12.178,
+    0.1
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W26",
+   "start": [
+    1.967,
+    8.591
+   ],
+   "end": [
+    1.967,
+    0.955
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W27",
+   "start": [
+    0.1,
+    8.591
+   ],
+   "end": [
+    2.023,
+    8.591
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W28",
+   "start": [
+    0.1,
+    5.95
+   ],
+   "end": [
+    2.023,
+    5.95
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W29",
+   "start": [
+    0.1,
+    3.289
+   ],
+   "end": [
+    2.023,
+    3.289
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W30",
+   "start": [
+    1.967,
+    10.618
+   ],
+   "end": [
+    1.967,
+    8.591
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W31",
+   "start": [
+    0.817,
+    9.273
+   ],
+   "end": [
+    0.817,
+    8.591
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W32",
+   "start": [
+    1.967,
+    1.867
+   ],
+   "end": [
+    2.504,
+    1.867
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  },
+  {
+   "id": "W33",
+   "start": [
+    2.504,
+    1.867
+   ],
+   "end": [
+    2.504,
+    0.955
+   ],
+   "type": "interior",
+   "thickness": 0.12
+  }
+ ],
+ "openings": [
+  {
+   "id": "O01",
+   "wall_id": "W06",
+   "type": "window",
+   "offset": 0.962,
+   "width": 1.64,
+   "height": 1.3,
+   "sill_height": 0.9,
+   "source_gap": "g1"
+  },
+  {
+   "id": "O02",
+   "wall_id": "W06",
+   "type": "window",
+   "offset": 4.431,
+   "width": 1.415,
+   "height": 1.3,
+   "sill_height": 0.9,
+   "source_gap": "g2"
+  },
+  {
+   "id": "O03",
+   "wall_id": "W06",
+   "type": "window",
+   "offset": 7.675,
+   "width": 1.735,
+   "height": 1.3,
+   "sill_height": 0.9,
+   "source_gap": "g3"
+  },
+  {
+   "id": "O04",
+   "wall_id": "W14",
+   "type": "door",
+   "offset": 0.173,
+   "width": 0.864,
+   "height": 2.1,
+   "sill_height": 0.0,
+   "source_gap": "g4"
+  },
+  {
+   "id": "O05",
+   "wall_id": "W06",
+   "type": "window",
+   "offset": 11.296,
+   "width": 0.754,
+   "height": 1.3,
+   "sill_height": 0.9,
+   "source_gap": "g5"
+  },
+  {
+   "id": "O06",
+   "wall_id": "W04",
+   "type": "door",
+   "offset": 1.511,
+   "width": 0.9,
+   "height": 2.1,
+   "sill_height": 0.0,
+   "subtype": "entrance",
+   "source_gap": "g6"
+  },
+  {
+   "id": "O07",
+   "wall_id": "W30",
+   "type": "door",
+   "offset": 0.557,
+   "width": 0.826,
+   "height": 2.1,
+   "sill_height": 0.0,
+   "source_gap": "g7"
+  },
+  {
+   "id": "O08",
+   "wall_id": "W19",
+   "type": "door",
+   "offset": 1.282,
+   "width": 0.868,
+   "height": 2.1,
+   "sill_height": 0.0,
+   "source_gap": "g10"
+  },
+  {
+   "id": "O09",
+   "wall_id": "W15",
+   "type": "door",
+   "offset": 2.98,
+   "width": 0.886,
+   "height": 2.1,
+   "sill_height": 0.0,
+   "source_gap": "g12"
+  },
+  {
+   "id": "O10",
+   "wall_id": "W15",
+   "type": "door",
+   "offset": 4.281,
+   "width": 0.886,
+   "height": 2.1,
+   "sill_height": 0.0,
+   "source_gap": "g13"
+  },
+  {
+   "id": "O11",
+   "wall_id": "W15",
+   "type": "door",
+   "offset": 7.581,
+   "width": 0.867,
+   "height": 2.1,
+   "sill_height": 0.0,
+   "source_gap": "g14"
+  },
+  {
+   "id": "O12",
+   "wall_id": "W26",
+   "type": "door",
+   "offset": 1.412,
+   "width": 0.883,
+   "height": 2.1,
+   "sill_height": 0.0,
+   "source_gap": "g16"
+  },
+  {
+   "id": "O13",
+   "wall_id": "W26",
+   "type": "door",
+   "offset": 2.718,
+   "width": 0.904,
+   "height": 2.1,
+   "sill_height": 0.0,
+   "source_gap": "g17"
+  },
+  {
+   "id": "O14",
+   "wall_id": "W21",
+   "type": "door",
+   "offset": 0.273,
+   "width": 0.868,
+   "height": 2.1,
+   "sill_height": 0.0,
+   "source_gap": "g18"
+  },
+  {
+   "id": "O15",
+   "wall_id": "W21",
+   "type": "door",
+   "offset": 3.178,
+   "width": 0.962,
+   "height": 2.1,
+   "sill_height": 0.0,
+   "subtype": "opening_no_leaf",
+   "source_gap": "g19"
+  },
+  {
+   "id": "O16",
+   "wall_id": "W26",
+   "type": "door",
+   "offset": 5.407,
+   "width": 0.903,
+   "height": 2.1,
+   "sill_height": 0.0,
+   "source_gap": "g20"
+  },
+  {
+   "id": "O17",
+   "wall_id": "W23",
+   "type": "window",
+   "offset": 0.595,
+   "width": 2.677,
+   "height": 1.3,
+   "sill_height": 0.9,
+   "subtype": "interior_window",
+   "source_gap": "g22"
+  },
+  {
+   "id": "O18",
+   "wall_id": "W25",
+   "type": "door",
+   "offset": 0.26,
+   "width": 0.884,
+   "height": 2.1,
+   "sill_height": 0.0,
+   "source_gap": "g23"
+  },
+  {
+   "id": "O19",
+   "wall_id": "W24",
+   "type": "door",
+   "offset": 0.24,
+   "width": 0.884,
+   "height": 2.1,
+   "sill_height": 0.0,
+   "source_gap": "g24"
+  },
+  {
+   "id": "O20",
+   "wall_id": "W10",
+   "type": "window",
+   "offset": 5.017,
+   "width": 1.187,
+   "height": 1.3,
+   "sill_height": 0.9,
+   "source_gap": "g25"
+  },
+  {
+   "id": "O21",
+   "wall_id": "W10",
+   "type": "window",
+   "offset": 0.415,
+   "width": 2.432,
+   "height": 1.3,
+   "sill_height": 0.9,
+   "source_gap": "g26"
+  },
+  {
+   "id": "O22",
+   "wall_id": "W08",
+   "type": "window",
+   "offset": 5.449,
+   "width": 4.149,
+   "height": 2.2,
+   "sill_height": 0.0,
+   "subtype": "floor_to_ceiling",
+   "source_gap": "g27"
+  },
+  {
+   "id": "O23",
+   "wall_id": "W08",
+   "type": "window",
+   "offset": 1.621,
+   "width": 2.583,
+   "height": 1.3,
+   "sill_height": 0.9,
+   "source_gap": "g28"
+  },
+  {
+   "id": "O24",
+   "wall_id": "W08",
+   "type": "window",
+   "offset": 0.094,
+   "width": 1.0,
+   "height": 1.3,
+   "sill_height": 0.9,
+   "source_gap": "g29"
+  }
+ ],
+ "furniture": [
+  {
+   "name": "kitchen_counter",
+   "room": "R13",
+   "pos": [
+    4.68,
+    1.4,
+    0.0
+   ],
+   "rot_z": 180,
+   "size": [
+    4.0,
+    0.6,
+    0.9
+   ],
+   "sink": true,
+   "cooktop": true,
+   "upper_cabinet": true
+  },
+  {
+   "name": "island_bar",
+   "room": "R13",
+   "pos": [
+    4.89,
+    5.57,
+    0.0
+   ],
+   "rot_z": 0,
+   "size": [
+    3.6,
+    0.75,
+    0.9
+   ]
+  },
+  {
+   "name": "dining_table",
+   "room": "R13",
+   "pos": [
+    4.27,
+    3.53,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    1.35,
+    0.8,
+    0.75
+   ]
+  },
+  {
+   "name": "shoe_cabinet",
+   "room": "R02",
+   "pos": [
+    1.63,
+    9.66,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    0.95,
+    0.65,
+    1.2
+   ]
+  },
+  {
+   "name": "shower_booth",
+   "room": "R14",
+   "pos": [
+    1.02,
+    8.08,
+    0.0
+   ],
+   "rot_z": 0,
+   "size": [
+    1.6,
+    0.8,
+    2.0
+   ]
+  },
+  {
+   "name": "vanity",
+   "room": "R14",
+   "pos": [
+    0.52,
+    7.16,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    0.8,
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "name": "toilet",
+   "room": "R14",
+   "pos": [
+    0.52,
+    6.37,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    0.4,
+    0.68,
+    0.75
+   ]
+  },
+  {
+   "name": "bathtub",
+   "room": "R07",
+   "pos": [
+    16.07,
+    10.54,
+    0.0
+   ],
+   "rot_z": 0,
+   "size": [
+    1.6,
+    0.75,
+    0.55
+   ]
+  },
+  {
+   "name": "shower_booth",
+   "room": "R07",
+   "pos": [
+    14.77,
+    10.46,
+    0.0
+   ],
+   "rot_z": 0,
+   "size": [
+    0.9,
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "name": "toilet",
+   "room": "R07",
+   "pos": [
+    14.88,
+    8.7,
+    0.0
+   ],
+   "rot_z": 180,
+   "size": [
+    0.4,
+    0.68,
+    0.75
+   ]
+  },
+  {
+   "name": "vanity",
+   "room": "R07",
+   "pos": [
+    16.58,
+    9.18,
+    0.0
+   ],
+   "rot_z": 270,
+   "size": [
+    0.8,
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "name": "builtin_closet",
+   "room": "R03",
+   "pos": [
+    5.13,
+    8.04,
+    0.0
+   ],
+   "rot_z": 180,
+   "size": [
+    2.2,
+    0.6,
+    2.3
+   ]
+  },
+  {
+   "name": "builtin_closet",
+   "room": "R05",
+   "pos": [
+    13.09,
+    8.04,
+    0.0
+   ],
+   "rot_z": 180,
+   "size": [
+    2.2,
+    0.6,
+    2.3
+   ]
+  },
+  {
+   "name": "builtin_closet",
+   "room": "R08",
+   "pos": [
+    14.77,
+    7.99,
+    0.0
+   ],
+   "rot_z": 0,
+   "size": [
+    0.9,
+    0.45,
+    2.3
+   ]
+  },
+  {
+   "name": "builtin_closet",
+   "room": "R08",
+   "pos": [
+    13.98,
+    6.79,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    1.55,
+    0.5,
+    2.3
+   ]
+  },
+  {
+   "name": "builtin_closet",
+   "room": "R08",
+   "pos": [
+    16.71,
+    7.1,
+    0.0
+   ],
+   "rot_z": 270,
+   "size": [
+    2.1,
+    0.45,
+    2.3
+   ]
+  },
+  {
+   "name": "sofa",
+   "room": "R12",
+   "pos": [
+    8.4,
+    3.8,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    2.8,
+    0.95,
+    0.8
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "coffee_table",
+   "room": "R12",
+   "pos": [
+    9.55,
+    3.8,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    1.2,
+    0.6,
+    0.38
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "tv_console",
+   "room": "R12",
+   "pos": [
+    11.88,
+    3.8,
+    0.0
+   ],
+   "rot_z": 270,
+   "size": [
+    2.0,
+    0.45,
+    0.45
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "tv",
+   "room": "R12",
+   "pos": [
+    12.06,
+    3.8,
+    0.0
+   ],
+   "rot_z": 270,
+   "size": [
+    1.45,
+    0.05,
+    0.84
+   ],
+   "category": "loose",
+   "mount_z": 0.95
+  },
+  {
+   "name": "plant",
+   "room": "R12",
+   "pos": [
+    11.8,
+    1.7,
+    0.0
+   ],
+   "rot_z": 0,
+   "size": [
+    0.45,
+    0.45,
+    1.3
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "fridge",
+   "room": "R13",
+   "pos": [
+    2.45,
+    4.45,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    0.92,
+    0.75,
+    1.85
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "kimchi_fridge",
+   "room": "R13",
+   "pos": [
+    2.45,
+    3.58,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    0.72,
+    0.75,
+    1.8
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "dining_chair",
+   "room": "R13",
+   "pos": [
+    3.61,
+    3.2,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    0.45,
+    0.5,
+    0.82
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "dining_chair",
+   "room": "R13",
+   "pos": [
+    3.61,
+    3.86,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    0.45,
+    0.5,
+    0.82
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "dining_chair",
+   "room": "R13",
+   "pos": [
+    4.93,
+    3.2,
+    0.0
+   ],
+   "rot_z": 270,
+   "size": [
+    0.45,
+    0.5,
+    0.82
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "dining_chair",
+   "room": "R13",
+   "pos": [
+    4.93,
+    3.86,
+    0.0
+   ],
+   "rot_z": 270,
+   "size": [
+    0.45,
+    0.5,
+    0.82
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "bar_stool",
+   "room": "R13",
+   "pos": [
+    4.0,
+    4.97,
+    0.0
+   ],
+   "rot_z": 180,
+   "size": [
+    0.4,
+    0.4,
+    0.75
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "bar_stool",
+   "room": "R13",
+   "pos": [
+    4.9,
+    4.97,
+    0.0
+   ],
+   "rot_z": 180,
+   "size": [
+    0.4,
+    0.4,
+    0.75
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "bar_stool",
+   "room": "R13",
+   "pos": [
+    5.8,
+    4.97,
+    0.0
+   ],
+   "rot_z": 180,
+   "size": [
+    0.4,
+    0.4,
+    0.75
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "bed",
+   "room": "R09",
+   "pos": [
+    15.8,
+    3.7,
+    0.0
+   ],
+   "rot_z": 270,
+   "size": [
+    1.8,
+    2.1,
+    1.0
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "nightstand",
+   "room": "R09",
+   "pos": [
+    16.65,
+    2.52,
+    0.0
+   ],
+   "rot_z": 270,
+   "size": [
+    0.5,
+    0.4,
+    0.5
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "nightstand",
+   "room": "R09",
+   "pos": [
+    16.65,
+    4.88,
+    0.0
+   ],
+   "rot_z": 270,
+   "size": [
+    0.5,
+    0.4,
+    0.5
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "bed",
+   "room": "R03",
+   "pos": [
+    5.045,
+    10.6,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    1.5,
+    2.05,
+    0.95
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "nightstand",
+   "room": "R03",
+   "pos": [
+    4.24,
+    11.62,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    0.45,
+    0.4,
+    0.5
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "desk",
+   "room": "R03",
+   "pos": [
+    7.06,
+    10.2,
+    0.0
+   ],
+   "rot_z": 270,
+   "size": [
+    1.2,
+    0.6,
+    0.75
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "desk_chair",
+   "room": "R03",
+   "pos": [
+    6.45,
+    10.2,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    0.5,
+    0.5,
+    0.85
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "bed",
+   "room": "R04",
+   "pos": [
+    9.605,
+    10.5,
+    0.0
+   ],
+   "rot_z": 270,
+   "size": [
+    1.5,
+    2.05,
+    0.95
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "nightstand",
+   "room": "R04",
+   "pos": [
+    10.43,
+    11.5,
+    0.0
+   ],
+   "rot_z": 270,
+   "size": [
+    0.45,
+    0.4,
+    0.5
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "wardrobe",
+   "room": "R04",
+   "pos": [
+    9.8,
+    8.05,
+    0.0
+   ],
+   "rot_z": 180,
+   "size": [
+    1.6,
+    0.6,
+    2.1
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "desk",
+   "room": "R04",
+   "pos": [
+    7.84,
+    9.2,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    1.2,
+    0.6,
+    0.75
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "desk_chair",
+   "room": "R04",
+   "pos": [
+    8.45,
+    9.2,
+    0.0
+   ],
+   "rot_z": 270,
+   "size": [
+    0.5,
+    0.5,
+    0.85
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "bed",
+   "room": "R05",
+   "pos": [
+    13.125,
+    10.6,
+    0.0
+   ],
+   "rot_z": 270,
+   "size": [
+    1.5,
+    2.05,
+    0.95
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "nightstand",
+   "room": "R05",
+   "pos": [
+    13.95,
+    11.6,
+    0.0
+   ],
+   "rot_z": 270,
+   "size": [
+    0.45,
+    0.4,
+    0.5
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "desk",
+   "room": "R05",
+   "pos": [
+    11.11,
+    10.6,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    1.2,
+    0.6,
+    0.75
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "desk_chair",
+   "room": "R05",
+   "pos": [
+    11.72,
+    10.6,
+    0.0
+   ],
+   "rot_z": 270,
+   "size": [
+    0.5,
+    0.5,
+    0.85
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "washer",
+   "room": "R16",
+   "pos": [
+    0.555,
+    1.6,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    0.6,
+    0.65,
+    0.85
+   ],
+   "category": "loose"
+  },
+  {
+   "name": "dryer",
+   "room": "R16",
+   "pos": [
+    0.555,
+    2.25,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    0.6,
+    0.65,
+    0.85
+   ],
+   "category": "loose"
+  }
+ ],
+ "environment": {
+  "backdrop_id": "view_city_day",
+  "sun_elevation_deg": 35,
+  "sun_azimuth_deg": 215
+ },
+ "props": [
+  {
+   "catalog_id": "curtain_sheer_white",
+   "attach_opening": "O01"
+  },
+  {
+   "catalog_id": "curtain_sheer_white",
+   "attach_opening": "O02"
+  },
+  {
+   "catalog_id": "curtain_sheer_white",
+   "attach_opening": "O03"
+  },
+  {
+   "catalog_id": "curtain_sheer_white",
+   "attach_opening": "O17"
+  },
+  {
+   "catalog_id": "curtain_sheer_white",
+   "attach_opening": "O22"
+  },
+  {
+   "catalog_id": "rug_wool_beige",
+   "room": "R12",
+   "pos": [
+    9.55,
+    3.8,
+    0.0
+   ],
+   "rot_z": 90,
+   "size": [
+    2.4,
+    1.7,
+    0.015
+   ]
+  },
+  {
+   "catalog_id": "rug_wool_beige",
+   "room": "R09",
+   "pos": [
+    15.8,
+    3.7,
+    0.0
+   ],
+   "rot_z": 270,
+   "size": [
+    2.0,
+    2.6,
+    0.015
+   ]
+  }
+ ]
+}
