@@ -12,7 +12,7 @@ npm run build
 
 ## Live
 
-https://prismatic-starburst-f5550e.netlify.app/
+https://myhome-scroll-tour.netlify.app/
 
 ## Netlify (free)
 
