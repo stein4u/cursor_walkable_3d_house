@@ -1,3 +1,5 @@
 node_modules/
 dist/
+dist-deploy.zip
 qa/
+scripts/netlify-open.mjs
