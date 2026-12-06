@@ -11,6 +11,9 @@
   </head>
   <body class="bg-desk text-paper">
     <canvas id="scene" class="fixed inset-0 block h-svh w-full" aria-label="701호 3D 투어 화면"></canvas>
+    <audio id="bgm-audio" src="/audio/home-cozy.mp3" loop preload="auto" aria-hidden="true"></audio>
+    <video id="real-video" class="pointer-events-none fixed inset-0 h-svh w-full object-cover" muted loop playsinline preload="none" data-state="off" aria-hidden="true"></video>
+    <p id="real-badge" class="pointer-events-none fixed left-3 top-16 z-20 rounded-full bg-desk/80 px-3 py-1.5 font-mono text-[11px] tracking-widest backdrop-blur sm:left-6" data-state="off">AI 실사 렌더 · LTX 2.5</p>
 
     <header id="topnav" class="ui-fade fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-2 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6">
       <a id="brand" href="#" class="rounded-full bg-desk/80 px-3 py-2 text-sm font-extrabold tracking-[0.18em] backdrop-blur">MY HOME</a>
@@ -49,7 +52,11 @@
         <button id="hide-btn" type="button" class="hidden rounded-full px-3 py-2 font-mono text-xs tracking-widest hover:bg-paper/10 sm:block">HIDE CARD</button>
         <button id="next-btn" type="button" class="rounded-full bg-scan px-4 py-2 font-mono text-xs font-bold tracking-widest text-ink hover:brightness-110">NEXT</button>
       </div>
-      <div id="time-switch" role="radiogroup" aria-label="시간대" class="flex gap-1 rounded-full bg-desk/85 p-1 text-xs backdrop-blur"></div>
+      <div class="flex items-center gap-2">
+        <div id="time-switch" role="radiogroup" aria-label="시간대" class="flex gap-1 rounded-full bg-desk/85 p-1 text-xs backdrop-blur"></div>
+        <button id="bgm-btn" type="button" class="bgm-btn rounded-full bg-desk/85 px-3 py-2 text-xs backdrop-blur transition hover:bg-paper/10" aria-pressed="true" aria-label="배경음악">음악 ON</button>
+        <button id="real-btn" type="button" class="real-btn hidden rounded-full bg-desk/85 px-3 py-2 text-xs backdrop-blur transition hover:bg-paper/10" aria-pressed="true">실사 ON</button>
+      </div>
     </footer>
 
     <div id="scroll-space" aria-hidden="true"></div>

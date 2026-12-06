@@ -22,10 +22,13 @@ import { buildWindowBackdrop } from './scene/WindowBackdrop';
 import { BottomDock } from './ui/BottomDock';
 import { HeroOverlay } from './ui/HeroOverlay';
 import { InfoCard } from './ui/InfoCard';
+import { BgMusic } from './ui/BgMusic';
+import { RealisticOverlay } from './ui/RealisticOverlay';
 import { fitCamera } from './ui/MobileAdapter';
 import { TopNav } from './ui/TopNav';
 
 const params = new URLSearchParams(location.search);
+if (params.has('clean')) document.body.classList.add('clean');
 const quality = detectQuality();
 const canvas = document.querySelector<HTMLCanvasElement>('#scene');
 if (!canvas) throw new Error('#scene canvas missing');
@@ -90,6 +93,8 @@ const dock = new BottomDock({
   setTime: (id) => lighting.setTime(id),
 });
 dock.setCardHidden(card.hidden);
+const realistic = new RealisticOverlay();
+new BgMusic();
 lighting.onChange((id) => dock.setTime(id));
 const startTime = params.get('t');
 if (startTime && presets.some((x) => x.id === startTime)) lighting.setTime(startTime as TimeId, true);
@@ -181,6 +186,9 @@ function frame(now: number): void {
   last = now;
   const p = scroll.update(dt);
   const lightingMoving = lighting.update(dt, p);
+  const stop = chapterAt(p);
+  const atCenter = stop !== undefined && Math.abs(p - holdCenter(stop)) < 0.004;
+  realistic.update(dt, atCenter ? stop : undefined, Math.abs(scroll.target - p) > 1e-4);
   if (p !== lastP || lightingMoving || showDebug) {
     applyProgress(p);
     renderer.render(scene, camera);

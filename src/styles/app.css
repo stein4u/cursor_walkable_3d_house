@@ -37,6 +37,29 @@ body {
   white-space: pre;
 }
 
+/* 실사 클립: 정차 후 서서히 나타나고, 움직이면 빠르게 사라진다 */
+#real-video,
+#real-badge {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+#real-video[data-state="on"],
+#real-badge[data-state="on"] {
+  opacity: 1;
+  transition: opacity 1.2s ease;
+}
+
+.real-btn[aria-pressed="true"],
+.bgm-btn[aria-pressed="true"] {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body.clean :is(#topnav, #dock, #info-card, #hero, #progress-ruler, #real-video, #real-badge) {
+  display: none !important;
+}
+
 .ui-fade {
   transition: opacity 0.35s ease;
 }

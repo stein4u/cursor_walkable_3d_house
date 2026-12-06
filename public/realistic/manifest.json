@@ -1,0 +1,32 @@
+[
+  {
+    "stop": "corridor",
+    "video": "corridor.mp4",
+    "poster": "corridor.jpg"
+  },
+  {
+    "stop": "entrance",
+    "video": "entrance.mp4",
+    "poster": "entrance.jpg"
+  },
+  {
+    "stop": "living",
+    "video": "living.mp4",
+    "poster": "living.jpg"
+  },
+  {
+    "stop": "kitchen",
+    "video": "kitchen.mp4",
+    "poster": "kitchen.jpg"
+  },
+  {
+    "stop": "dining",
+    "video": "dining.mp4",
+    "poster": "dining.jpg"
+  },
+  {
+    "stop": "master",
+    "video": "master.mp4",
+    "poster": "master.jpg"
+  }
+]

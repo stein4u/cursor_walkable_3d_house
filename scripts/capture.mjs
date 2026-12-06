@@ -13,6 +13,8 @@ const SIZES = [
   { name: '1440', width: 1440, height: 900 },
   { name: '768', width: 768, height: 1024 },
   { name: '390', width: 390, height: 844 },
+  // 실사 클립 시작 프레임용(LTX 720p 출력 비율). --size 1280 으로만 찍는다
+  { name: '1280', width: 1280, height: 720, explicit: true },
 ];
 
 const arg = (flag) => {
@@ -27,7 +29,7 @@ const MAX_CALLS = 120;
 const errors = [];
 const chromePath = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 
-const server = spawn(process.execPath, [resolve(root, 'node_modules/vite/bin/vite.js'), '--port', String(PORT), '--strictPort'], {
+const server = spawn(process.execPath, [resolve(root, 'node_modules/vite/bin/vite.js'), '--port', String(PORT), '--strictPort', '--bypass-lock'], {
   cwd: root,
   stdio: ['ignore', 'pipe', 'inherit'],
 });
@@ -43,7 +45,7 @@ const browser = await chromium.launch({
 });
 const report = [];
 try {
-  for (const size of SIZES.filter((s) => !sizeFilter || s.name === sizeFilter)) {
+  for (const size of SIZES.filter((s) => (sizeFilter ? s.name === sizeFilter : !s.explicit))) {
     const page = await browser.newPage({ viewport: { width: size.width, height: size.height } });
     page.on('pageerror', (e) => {
       errors.push(e.message);

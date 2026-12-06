@@ -1,5 +1,3 @@
 node_modules/
 dist/
-qa/screenshots/
-qa/report.json
-qa/.font-text.txt
+qa/
