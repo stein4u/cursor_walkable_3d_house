@@ -8,7 +8,6 @@ export class BgMusic {
   private readonly audio: HTMLAudioElement;
   private readonly button: HTMLButtonElement;
   private enabled: boolean;
-  private unlocked = false;
   private readonly unlockHandler = () => {
     void this.unlockAndPlay();
   };
@@ -69,7 +68,6 @@ export class BgMusic {
 
   private async unlockAndPlay(): Promise<void> {
     if (!this.enabled) return;
-    this.unlocked = true;
     const ok = await this.play();
     if (ok) this.detachUnlock();
   }
@@ -78,7 +76,6 @@ export class BgMusic {
   private async play(): Promise<boolean> {
     try {
       await this.audio.play();
-      this.unlocked = true;
       this.detachUnlock();
       return true;
     } catch {
