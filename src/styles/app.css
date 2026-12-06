@@ -74,6 +74,15 @@ body.clean :is(#topnav, #dock, #info-card, #hero, #progress-ruler, #real-video, 
   color: var(--color-ink);
 }
 
+/* Netlify Free 배지: 하단 독·모바일 메뉴와 겹치지 않게 상단 내비 아래 우측으로 */
+#nl-badge-frame {
+  top: calc(env(safe-area-inset-top, 0px) + 3.75rem) !important;
+  right: 0.5rem !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: 25 !important;
+}
+
 /* 정보 카드: 데스크톱은 오른쪽 카드, 모바일은 하단 시트 */
 #info-card {
   right: 1.5rem;
